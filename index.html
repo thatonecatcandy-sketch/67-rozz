@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#101114" />
+  <meta name="description" content="Create a scene, set the roles, and step into your own story." />
+  <title>Scene — stories in good company</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="Scene home">
+        <span class="brand-mark">s<span>.</span></span>
+        <span>scene</span>
+      </a>
+      <button class="new-story" id="new-story"><span>＋</span> New story</button>
+      <div class="side-label">YOUR SPACE</div>
+      <button class="side-link active"><span class="side-icon">◷</span> Recent stories</button>
+      <div class="side-label saved-label">SAVED</div>
+      <div class="empty-saved" id="empty-saved">Your stories will find a home here.</div>
+      <div class="sidebar-bottom">
+        <div class="profile-avatar">Y</div>
+        <div class="profile-copy"><strong>Your space</strong><span>Just you, for now</span></div>
+        <button class="icon-button settings-button" aria-label="Settings" title="Settings">⚙</button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu icon-button" id="mobile-menu" aria-label="Open menu">☰</button>
+        <div class="breadcrumb">Your space <span>/</span> <b id="breadcrumb-title">New story</b></div>
+        <div class="topbar-right"><span class="demo-pill"><i></i> STORY BUILDER</span><button class="help-button" id="help-button" title="About this demo">?</button></div>
+      </header>
+
+      <section class="setup-view" id="setup-view">
+        <div class="intro">
+          <div class="eyebrow"><span class="sparkle">✳</span> YOUR NEXT FAVORITE SCENE STARTS HERE</div>
+          <h1>What story are<br />we stepping into<span>?</span></h1>
+          <p>Set the scene, choose who's in it, and let your imagination take the wheel.</p>
+        </div>
+
+        <form class="story-form" id="story-form">
+          <label class="field-label" for="story-title">GIVE YOUR STORY A NAME <span class="optional">OPTIONAL</span></label>
+          <input id="story-title" class="text-input title-input" maxlength="60" placeholder="A name for this little adventure" />
+
+          <label class="field-label scene-label" for="scene-prompt">SET THE SCENE <span class="required">REQUIRED</span></label>
+          <div class="textarea-wrap">
+            <textarea id="scene-prompt" maxlength="1200" required placeholder="Tell us what happens. Where are we? What's the mood? What brings everyone together?"></textarea>
+            <div class="textarea-footer"><span>Give your story a beginning, or just a feeling.</span><span id="prompt-count">0 / 1200</span></div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-column">
+              <label class="field-label" for="characters">WHO'S IN THE STORY? <span class="required">REQUIRED</span></label>
+              <input id="characters" class="text-input" maxlength="180" required placeholder="Character names, separated by commas" />
+              <span class="field-hint">Add one character or a whole cast.</span>
+            </div>
+            <div class="form-column tone-column">
+              <label class="field-label" for="tone">THE VIBE</label>
+              <div class="select-wrap"><select id="tone"><option value="Let it unfold">Let it unfold</option><option>Cozy & heartfelt</option><option>Adventure & wonder</option><option>Slow-burn tension</option><option>Playful & chaotic</option><option>Mysterious & moody</option></select><span>⌄</span></div>
+            </div>
+          </div>
+
+          <div class="research-note"><span class="research-icon">⌕</span><div><strong>Want characters to feel true to their source?</strong><p>In a connected version, the AI can research character details before the story begins. This standalone demo doesn't perform web searches.</p></div><span class="note-tag">COMING SOON</span></div>
+          <button type="submit" class="start-button"><span>Begin the story</span><span class="arrow">↗</span></button>
+          <p class="form-footnote">A little imagination goes a long way. You can change direction whenever you like.</p>
+        </form>
+        <div class="bottom-decoration"><span></span> MADE FOR THE STORIES YOU WANT TO TELL <span></span></div>
+      </section>
+
+      <section class="chat-view hidden" id="chat-view">
+        <div class="chat-heading"><div class="chat-heading-icon">✳</div><div><div class="eyebrow">YOUR STORY IS UNDERWAY</div><h2 id="chat-title">A new story</h2></div><button class="edit-story" id="edit-story">Edit setup</button></div>
+        <div class="story-meta" id="story-meta"></div>
+        <div class="demo-banner"><span>✦</span><div><strong>You're in story-builder demo mode.</strong> Replies are illustrative, not AI-generated, and no character research has been performed.</div></div>
+        <div class="messages" id="messages" aria-live="polite"></div>
+        <div class="composer-area">
+          <div class="suggestions"><button class="suggestion" data-suggestion="I look around and take in the scene.">Look around</button><button class="suggestion" data-suggestion="I introduce myself and ask what's going on.">Introduce myself</button><button class="suggestion" data-suggestion="I do something unexpected.">Surprise them</button></div>
+          <form class="composer" id="message-form"><textarea id="message-input" rows="1" placeholder="Write what you say or do…" aria-label="Your message"></textarea><button type="submit" class="send-button" aria-label="Send message">↑</button></form>
+          <div class="composer-hint">Enter to send <span>·</span> Shift + Enter for a new line</div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <div class="modal-backdrop hidden" id="help-modal"><div class="help-modal"><button class="modal-close" id="modal-close" aria-label="Close">×</button><div class="eyebrow">A NOTE ABOUT THIS DEMO</div><h2>Stories start with a spark.</h2><p>This is a front-end prototype for setting up roleplay stories and trying the chat flow. It doesn't connect to an AI model or search the web yet, so character replies are sample story prompts—not researched or generated impersonations.</p><p>To make it truly AI-powered, connect a secure server endpoint that handles character research and chat generation. Keep provider API keys on the server, never in browser code.</p><button class="start-button modal-done" id="modal-done">Got it</button></div></div>
+  <script src="app.js"></script>
+</body>
+</html>
